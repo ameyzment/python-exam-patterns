@@ -62,3 +62,19 @@ class Container:
 
     def __str__(self):
         return f"Container: {self.amount}/{self.capacity}"
+
+
+class CardPlayer:
+    def __init__(self, hand):
+        self.hand = hand
+        self.points = 0
+
+    def play(self, opponent_card):
+        winning = [card for card in self.hand if card > opponent_card]
+        if winning:
+            card = min(winning)
+            self.points += card + opponent_card
+        else:
+            card = min(self.hand)
+        self.hand.remove(card)
+        return self.points
