@@ -43,3 +43,22 @@ def password_analysis(password):
         elif ch.isdigit():
             digits += 1
     return (letters, digits)
+
+
+class Container:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.amount = 0
+
+    def fill(self, amount):
+        actual = min(amount, self.capacity - self.amount)
+        self.amount += actual
+        return actual
+
+    def remove(self, amount):
+        actual = min(amount, self.amount)
+        self.amount -= actual
+        return actual
+
+    def __str__(self):
+        return f"Container: {self.amount}/{self.capacity}"
